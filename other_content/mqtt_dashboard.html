@@ -395,7 +395,7 @@
   <div class="panel">
     <h2>Turret</h2>
 
-    <!-- 1. Go to an angle -->
+    <!-- 1. Angle -->
     <div class="turret-row">
       <div class="field"><label for="goAz">Azimuth (°)</label>
         <input id="goAz" type="number" step="1" value="0"></div>
@@ -412,15 +412,7 @@
       <button class="btn-cmd btn-turret turret-ctl" onclick="jog('alt',1)" disabled>Alt +1°</button>
     </div>
 
-    <!-- 3. Fine steps -->
-    <div class="turret-row">
-      <div class="field axis"><label for="stepAxis">Fine step axis</label>
-        <select id="stepAxis"><option value="az">az</option><option value="alt">alt</option></select></div>
-      <button class="btn-cmd btn-turret turret-ctl" onclick="fineStep(-10)" disabled>−10 steps</button>
-      <button class="btn-cmd btn-turret turret-ctl" onclick="fineStep(10)" disabled>+10 steps</button>
-    </div>
-
-    <!-- 4. Laser and zero reference -->
+    <!-- 3. Laser and zero reference -->
     <div class="turret-row">
       <button class="btn-cmd btn-on turret-ctl" onclick="sendJson({cmd:'LASER_ON'})" disabled>Laser On</button>
       <button class="btn-cmd btn-off turret-ctl" onclick="sendJson({cmd:'LASER_OFF'})" disabled>Laser Off</button>
@@ -428,7 +420,7 @@
       <button class="btn-cmd btn-turret turret-ctl" onclick="sendJson({cmd:'ZERO'})" disabled>Set Zero</button>
     </div>
 
-    <!-- 5. Automated targeting -->
+    <!-- 4. Automated targeting -->
     <div class="turret-row">
       <div class="field" style="width:320px"><label for="jsonUrl">Targets JSON URL</label>
         <input id="jsonUrl" type="text" placeholder="https://.../positions.json"></div>
@@ -437,7 +429,7 @@
       <button class="btn-cmd btn-fire turret-ctl" onclick="startAuto()" disabled>AUTO TARGET</button>
     </div>
 
-    <!-- 6. STOP, always last -->
+    <!-- 5. STOP, last -->
     <button class="btn-stop turret-ctl" id="btnStop" onclick="sendJson({cmd:'STOP'})" disabled>STOP (space)</button>
   </div>
   </div>
