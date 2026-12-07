@@ -419,6 +419,19 @@
     </div>
 
     <button class="btn-stop turret-ctl" id="btnStop" onclick="sendJson({cmd:'STOP'})" disabled>STOP (space)</button>
+    <div class="turret-row">
+      <button class="btn-cmd btn-on turret-ctl" onclick="sendJson({cmd:'LASER_ON'})" disabled>Laser On</button>
+      <button class="btn-cmd btn-off turret-ctl" onclick="sendJson({cmd:'LASER_OFF'})" disabled>Laser Off</button>
+      <button class="btn-cmd btn-turret turret-ctl" onclick="sendJson({cmd:'ZERO'})" disabled>Set Zero</button>
+    </div>
+
+    <div class="turret-row">
+      <div class="field" style="width:320px"><label for="jsonUrl">Targets JSON URL</label>
+        <input id="jsonUrl" type="text" placeholder="https://.../positions.json"></div>
+      <div class="field axis"><label for="myId">My turret ID</label>
+        <input id="myId" type="text" value="1"></div>
+      <button class="btn-cmd btn-fire turret-ctl" onclick="startAuto()" disabled>AUTO TARGET</button>
+    </div>
   </div>
   
   <!-- ─── Message log ─── -->
@@ -608,6 +621,13 @@
 
     function fineStep(n) {
       sendJson({ cmd: 'STEP', axis: document.getElementById('stepAxis').value, steps: n });
+    }
+    
+    function startAuto() {
+      const url = document.getElementById('jsonUrl').value.trim();
+      const id  = document.getElementById('myId').value.trim();
+      if (!url) return logSys('Enter the targets JSON URL.');
+      sendJson({ cmd: 'AUTO', url: url, id: id });
     }
 
     // Spacebar = STOP, except while typing in a field
