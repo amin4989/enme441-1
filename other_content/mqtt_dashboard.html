@@ -619,10 +619,6 @@
     function jog(axis, deg) {
       sendJson({ cmd: 'JOG', axis: axis, deg: deg });
     }
-
-    function fineStep(n) {
-      sendJson({ cmd: 'STEP', axis: document.getElementById('stepAxis').value, steps: n });
-    }
     
     function startAuto() {
       const url = document.getElementById('jsonUrl').value.trim();
