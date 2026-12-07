@@ -418,11 +418,6 @@
       <button class="btn-cmd btn-fire turret-ctl" onclick="sendJson({cmd:'FIRE', seconds:3})" disabled>FIRE (3 s)</button>
     </div>
 
-    <button class="btn-stop turret-ctl" id="btnStop" onclick="sendJson({cmd:'STOP'})" disabled>STOP (space)</button>
-    <div class="turret-row">
-      <button class="btn-cmd btn-on turret-ctl" onclick="sendJson({cmd:'LASER_ON'})" disabled>Laser On</button>
-      <button class="btn-cmd btn-off turret-ctl" onclick="sendJson({cmd:'LASER_OFF'})" disabled>Laser Off</button>
-      <button class="btn-cmd btn-turret turret-ctl" onclick="sendJson({cmd:'ZERO'})" disabled>Set Zero</button>
     </div>
 
     <div class="turret-row">
@@ -432,6 +427,12 @@
         <input id="myId" type="text" value="1"></div>
       <button class="btn-cmd btn-fire turret-ctl" onclick="startAuto()" disabled>AUTO TARGET</button>
     </div>
+
+    <button class="btn-stop turret-ctl" id="btnStop" onclick="sendJson({cmd:'STOP'})" disabled>STOP (space)</button>
+    <div class="turret-row">
+      <button class="btn-cmd btn-on turret-ctl" onclick="sendJson({cmd:'LASER_ON'})" disabled>Laser On</button>
+      <button class="btn-cmd btn-off turret-ctl" onclick="sendJson({cmd:'LASER_OFF'})" disabled>Laser Off</button>
+      <button class="btn-cmd btn-turret turret-ctl" onclick="sendJson({cmd:'ZERO'})" disabled>Set Zero</button>
   </div>
   
   <!-- ─── Message log ─── -->
